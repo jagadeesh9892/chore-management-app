@@ -1,0 +1,161 @@
+.chore-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  background-color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+.chore-card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.chore-card.status-pending {
+  border-left: 4px solid #ff9800;
+}
+
+.chore-card.status-completed {
+  border-left: 4px solid #4caf50;
+  opacity: 0.8;
+}
+
+.chore-card.status-overdue {
+  border-left: 4px solid #f44336;
+}
+
+.chore-card.priority-high {
+  background-color: #fff3e0;
+}
+
+.chore-card.priority-medium {
+  background-color: #f9f9f9;
+}
+
+.chore-card.priority-low {
+  background-color: #f0f9ff;
+}
+
+.chore-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.chore-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  flex: 1;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-left: 8px;
+}
+
+.status-badge.status-pending {
+  background-color: #fff3e0;
+  color: #ff9800;
+}
+
+.status-badge.status-completed {
+  background-color: #e8f5e9;
+  color: #4caf50;
+}
+
+.status-badge.status-overdue {
+  background-color: #ffebee;
+  color: #f44336;
+}
+
+.chore-description {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.chore-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: #666;
+}
+
+.assignee {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.due-date {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.due-date.overdue {
+  color: #f44336;
+  font-weight: 600;
+}
+
+.chore-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.complete-btn {
+  flex: 1;
+  background-color: #4caf50;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.complete-btn:hover {
+  background-color: #45a049;
+}
+
+.delete-btn {
+  background-color: #f44336;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  justify-content: center;
+}
+
+.delete-btn:hover {
+  background-color: #da190b;
+}
+
+.recurrence-info {
+  font-size: 12px;
+  color: #007bff;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+}

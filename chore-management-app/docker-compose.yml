@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: choreapp-db
+    environment:
+      POSTGRES_USER: choreapp_user
+      POSTGRES_PASSWORD: choreapp_password
+      POSTGRES_DB: choreapp_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - choreapp-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: choreapp-backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/choreapp_db
+      SPRING_DATASOURCE_USERNAME: choreapp_user
+      SPRING_DATASOURCE_PASSWORD: choreapp_password
+      JWT_SECRET: your-secret-key-change-in-production
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    networks:
+      - choreapp-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: choreapp-frontend
+    environment:
+      REACT_APP_API_URL: http://localhost:8080/api
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - choreapp-network
+
+volumes:
+  postgres_data:
+
+networks:
+  choreapp-network:
+    driver: bridge
